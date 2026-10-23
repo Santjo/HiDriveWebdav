@@ -4,11 +4,28 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+        
         {
-            "name": "Python Debugger: Current File",
+            "name": "Python Debugger: Export Remote HiDriver Folder",
             "type": "debugpy",
             "request": "launch",
-            "program": "${file}",
+            "program": "${workspaceFolder}/export_hidrive_inventory.py",
+            "args": [  "--path", "Eigene Dateien", "--csv", "hidrive.csv" ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Python Debugger: Export Local File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/export_local_inventory.py",
+            "args": [ "D:\\Eigene Dateien", "local.csv" ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Python Debugger: Compare Inventories",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/compare_file_inventories.py",
             "args": [ "--prefix1", "/users/andjelkovic/Eigene Dateien", "--prefix2", "D:\\Eigene Dateien", "c:\\Users\\StojanAndjelkovic\\git\\HiDriveWebdav\\EigeneDateien.csv", "c:\\Users\\StojanAndjelkovic\\git\\HiDriveWebdav\\local.csv" ],
             "console": "integratedTerminal"
         }

@@ -9,20 +9,20 @@ normalisierter Dateipfade vergleichen. Es werden keine Dateien synchronisiert
 oder gelöscht. Bestehende CSV-Ausgabedateien werden überschrieben.
 
 Die Beschreibung bezieht sich auf den vorhandenen Quellcode. Das im Auftrag
-als Path2Csv.py bezeichnete Skript heißt hier tatsächlich Path2ToCsv.py.
+als Path2Csv.py bezeichnete Skript heißt hier tatsächlich export_local_inventory.py.
 
 Voraussetzungen
 ---------------
-Python 3 und für HiDrive.py zusätzlich das Paket requests:
+Python 3 und für export_hidrive_inventory.py zusätzlich das Paket requests:
 
     python -m pip install requests
 
 Alle folgenden Aufrufe erfolgen im Projektverzeichnis. Pfade mit Leerzeichen
-müssen in Anführungszeichen stehen. Path2ToCsv.py benötigt hidrive_hash.py
+müssen in Anführungszeichen stehen. export_local_inventory.py benötigt hidrive_hash.py
 im selben Verzeichnis. Für den lokalen Export und Vergleich wird keine
 HiDrive-Anmeldung benötigt.
 
-1. HiDrive.py: Analyse und Benutzung
+1. export_hidrive_inventory.py: Analyse und Benutzung
 ----------------------------------
 Das Skript liest Dateien rekursiv über die HiDrive-HTTP-API aus. Trotz des
 Projektordnernamens verwendet es hierfür kein WebDAV. Pro Datei werden Pfad,
@@ -46,7 +46,7 @@ Zugangsdaten und Tokens vertraulich behandeln und nicht ins Repository aufnehmen
 
 Beispiel:
 
-    python HiDrive.py --path "Eigene Dateien" --csv hidrive.csv
+    python export_hidrive_inventory.py --path "Eigene Dateien" --csv hidrive.csv
 
 Optionen:
     --path   Unterverzeichnis relativ zu /users/STRATO_USERNAME/
@@ -65,16 +65,16 @@ Grenzen des aktuellen Codes:
 - HTTP-Anfragen besitzen keinen expliziten Timeout und keine Wiederholungslogik.
 - Eine gesonderte Behandlung paginierter API-Antworten ist nicht implementiert.
 
-2. Path2ToCsv.py: Analyse und Benutzung
+2. export_local_inventory.py: Analyse und Benutzung
 -------------------------------------
 Das Skript durchsucht ein lokales Verzeichnis rekursiv, sortiert die gefundenen
-Dateipfade und exportiert dieselben fünf Spalten wie HiDrive.py. Der Pfad wird
+Dateipfade und exportiert dieselben fünf Spalten wie export_hidrive_inventory.py. Der Pfad wird
 absolut ausgegeben; unter Windows enthält er Laufwerksbuchstaben und Backslashes.
 Verzeichnisse selbst werden nicht exportiert.
 
 Beispiel:
 
-    python Path2ToCsv.py "D:\Sicherung\Eigene Dateien" local.csv
+    python export_local_inventory.py "D:\Sicherung\Eigene Dateien" local.csv
 
 Argumente:
     1. Verzeichnis: Pflichtangabe
@@ -106,8 +106,8 @@ Die Eingabedateien bleiben unverändert. Die Normalisierung erfolgt nur im Speic
 
 Beispiel für den vollständigen Ablauf:
 
-    python HiDrive.py --path "Eigene Dateien" --csv hidrive.csv
-    python Path2ToCsv.py "D:\Sicherung\Eigene Dateien" local.csv
+    python export_hidrive_inventory.py --path "Eigene Dateien" --csv hidrive.csv
+    python export_local_inventory.py "D:\Sicherung\Eigene Dateien" local.csv
     python compare_csv.py hidrive.csv local.csv --prefix1 "/users/andjelkovic" --prefix2 "D:\Sicherung" --output result.csv
 
 Damit werden beispielsweise diese Pfade demselben Vergleichspfad zugeordnet:
@@ -171,19 +171,8 @@ Rückgabecodes:
 In PowerShell kann der Rückgabecode über $LASTEXITCODE abgefragt werden.
 Die Ergebnisdatei darf nicht dieselbe Datei wie eine der Eingaben sein.
 
-Vorschläge zur Umbenennung
--------------------------
-Einheitliche englische Namen in snake_case beschreiben die Aufgabe klar:
-
-    Bisher             Vorschlag
-    HiDrive.py         export_hidrive_inventory.py
-    Path2ToCsv.py      export_local_inventory.py
-    compare_csv.py     compare_file_inventories.py
-
+Anmerkung Namen:
 "inventory" verdeutlicht, dass Dateimetadaten und Hashwerte exportiert werden.
 Die beiden Exporter sind an export_ und ihrer Datenquelle erkennbar; der
 Vergleicher beschreibt die fachliche Aufgabe statt nur das CSV-Dateiformat.
-Es wurden hier nur Namen vorgeschlagen, keine Skripte umbenannt.
-Nach einer Umbenennung müssen Aufrufe, Editor-Konfigurationen und die Beispiele
-dieser Readme entsprechend angepasst werden. hidrive_hash.py bleibt als
-Hilfsmodul für den lokalen Export erforderlich.
+
