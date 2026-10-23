@@ -1,3 +1,5 @@
 .env
 info.txt
 hidrive_tokens.json
+__pycache__/hidrive_hash.cpython-313.pyc
+__pycache__/hidrive_has.cpython-313.pyc
